@@ -16,7 +16,7 @@ public class GestionnaireService {
         ms.add("Modifier client", ()-> modifierClient(bs));
         //ms.add("Supprimer client", ()-> supprimerClient(bs));
         ms.add("Créer Compte", ()-> creerCompte(bs));
-        //ms.add("Supprimer Compte", ()-> supprimerCompte(bs));
+//        ms.add("Supprimer Compte", ()-> supprimerCompte(bs));
 
         while(!ms.closed){
             ms.generate();
@@ -72,7 +72,6 @@ public class GestionnaireService {
     }
 
 
-
     public static void creerCompte(BanqueService bs)
     {
         System.out.println("Créer un compte pour un client");
@@ -104,6 +103,17 @@ public class GestionnaireService {
             String numeroCompte = (new Random()).longs().toString();
 
             c.addCompte(numeroCompte, new Compte(numeroCompte, solde, correctType));
+        }
+    }
+
+    // cloturer compte
+    public static void cloturerCompte(BanqueService bs){
+        System.out.println("entrer email de compte a cloturer");
+        Scanner sc=new Scanner(System.in);
+        String email= sc.nextLine();
+        Client c = (Client)bs.findByEmail(email);
+        if(c!=null){
+
         }
 
     }
